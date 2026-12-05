@@ -1,0 +1,349 @@
+{
+  "sourceAudio": "voiceover.m4a",
+  "durationSec": 15.011,
+  "wordCount": 49,
+  "captions": [
+    {
+      "startSec": 0.08,
+      "endSec": 1.03,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 0.08,
+          "endSec": 0.32,
+          "highlight": "none"
+        },
+        {
+          "text": "if",
+          "startSec": 0.32,
+          "endSec": 0.48,
+          "highlight": "none"
+        },
+        {
+          "text": "Germany",
+          "startSec": 0.48,
+          "endSec": 1.03,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 1.03,
+      "endSec": 1.9,
+      "words": [
+        {
+          "text": "won",
+          "startSec": 1.03,
+          "endSec": 1.27,
+          "highlight": "none"
+        },
+        {
+          "text": "World",
+          "startSec": 1.27,
+          "endSec": 1.66,
+          "highlight": "red"
+        },
+        {
+          "text": "War",
+          "startSec": 1.66,
+          "endSec": 1.9,
+          "highlight": "red"
+        }
+      ]
+    },
+    {
+      "startSec": 1.9,
+      "endSec": 2.32,
+      "words": [
+        {
+          "text": "II?",
+          "startSec": 1.9,
+          "endSec": 2.32,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 2.32,
+      "endSec": 3.37,
+      "words": [
+        {
+          "text": "Well,",
+          "startSec": 2.32,
+          "endSec": 2.77,
+          "highlight": "none"
+        },
+        {
+          "text": "to",
+          "startSec": 2.77,
+          "endSec": 2.92,
+          "highlight": "none"
+        },
+        {
+          "text": "answer",
+          "startSec": 2.92,
+          "endSec": 3.37,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 3.37,
+      "endSec": 4.36,
+      "words": [
+        {
+          "text": "the",
+          "startSec": 3.37,
+          "endSec": 3.59,
+          "highlight": "none"
+        },
+        {
+          "text": "what,",
+          "startSec": 3.59,
+          "endSec": 4.15,
+          "highlight": "none"
+        },
+        {
+          "text": "we",
+          "startSec": 4.15,
+          "endSec": 4.36,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 4.36,
+      "endSec": 5.84,
+      "words": [
+        {
+          "text": "gotta",
+          "startSec": 4.36,
+          "endSec": 4.85,
+          "highlight": "none"
+        },
+        {
+          "text": "answer",
+          "startSec": 4.85,
+          "endSec": 5.62,
+          "highlight": "none"
+        },
+        {
+          "text": "the",
+          "startSec": 5.62,
+          "endSec": 5.84,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 5.84,
+      "endSec": 6.28,
+      "words": [
+        {
+          "text": "how.",
+          "startSec": 5.84,
+          "endSec": 6.28,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 6.28,
+      "endSec": 7.08,
+      "words": [
+        {
+          "text": "Hitler",
+          "startSec": 6.28,
+          "endSec": 6.75,
+          "highlight": "none"
+        },
+        {
+          "text": "made",
+          "startSec": 6.75,
+          "endSec": 7.08,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 7.08,
+      "endSec": 8.31,
+      "words": [
+        {
+          "text": "notoriously",
+          "startSec": 7.08,
+          "endSec": 7.92,
+          "highlight": "none"
+        },
+        {
+          "text": "three",
+          "startSec": 7.92,
+          "endSec": 8.31,
+          "highlight": "gold"
+        }
+      ]
+    },
+    {
+      "startSec": 8.31,
+      "endSec": 9.52,
+      "words": [
+        {
+          "text": "massive",
+          "startSec": 8.31,
+          "endSec": 8.86,
+          "highlight": "red"
+        },
+        {
+          "text": "blunders,",
+          "startSec": 8.86,
+          "endSec": 9.52,
+          "highlight": "red"
+        }
+      ]
+    },
+    {
+      "startSec": 9.52,
+      "endSec": 10.17,
+      "words": [
+        {
+          "text": "attacking",
+          "startSec": 9.52,
+          "endSec": 10.01,
+          "highlight": "none"
+        },
+        {
+          "text": "the",
+          "startSec": 10.01,
+          "endSec": 10.17,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 10.17,
+      "endSec": 10.81,
+      "words": [
+        {
+          "text": "Soviets",
+          "startSec": 10.17,
+          "endSec": 10.55,
+          "highlight": "none"
+        },
+        {
+          "text": "in",
+          "startSec": 10.55,
+          "endSec": 10.65,
+          "highlight": "none"
+        },
+        {
+          "text": "the",
+          "startSec": 10.65,
+          "endSec": 10.81,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 10.81,
+      "endSec": 11.62,
+      "words": [
+        {
+          "text": "winter,",
+          "startSec": 10.81,
+          "endSec": 11.16,
+          "highlight": "none"
+        },
+        {
+          "text": "letting",
+          "startSec": 11.16,
+          "endSec": 11.62,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 11.62,
+      "endSec": 12.44,
+      "words": [
+        {
+          "text": "Britain",
+          "startSec": 11.62,
+          "endSec": 12.08,
+          "highlight": "none"
+        },
+        {
+          "text": "breathe",
+          "startSec": 12.08,
+          "endSec": 12.44,
+          "highlight": "gold"
+        }
+      ]
+    },
+    {
+      "startSec": 12.44,
+      "endSec": 13.47,
+      "words": [
+        {
+          "text": "after",
+          "startSec": 12.44,
+          "endSec": 12.76,
+          "highlight": "none"
+        },
+        {
+          "text": "Dunkirk,",
+          "startSec": 12.76,
+          "endSec": 13.2,
+          "highlight": "none"
+        },
+        {
+          "text": "and",
+          "startSec": 13.2,
+          "endSec": 13.47,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 13.47,
+      "endSec": 14.51,
+      "words": [
+        {
+          "text": "declaring",
+          "startSec": 13.47,
+          "endSec": 14.15,
+          "highlight": "none"
+        },
+        {
+          "text": "war",
+          "startSec": 14.15,
+          "endSec": 14.36,
+          "highlight": "red"
+        },
+        {
+          "text": "on",
+          "startSec": 14.36,
+          "endSec": 14.51,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 14.51,
+      "endSec": 15.12,
+      "words": [
+        {
+          "text": "the",
+          "startSec": 14.51,
+          "endSec": 14.73,
+          "highlight": "none"
+        },
+        {
+          "text": "US",
+          "startSec": 14.73,
+          "endSec": 14.92,
+          "highlight": "none"
+        }
+      ]
+    }
+  ]
+}

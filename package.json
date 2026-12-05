@@ -1,0 +1,36 @@
+{
+  "name": "2d-shorts-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio studio/index.ts",
+    "studio:render": "remotion render studio/index.ts DemoShowcase output/demo-showcase.mp4",
+    "studio:align": "node scripts/align-audio.mjs",
+    "studio:new": "node scripts/new-episode.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/install-whisper-cpp": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "@types/d3-geo": "^3.1.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.0.2",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0"
+  }
+}

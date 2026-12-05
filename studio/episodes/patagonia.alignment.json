@@ -1,0 +1,1567 @@
+{
+  "sourceAudio": "voiceover.mp3",
+  "durationSec": 75.23,
+  "wordCount": 248,
+  "captions": [
+    {
+      "startSec": 0.04,
+      "endSec": 1.25,
+      "words": [
+        {
+          "text": "Patagonia",
+          "startSec": 0.04,
+          "endSec": 0.83,
+          "highlight": "none"
+        },
+        {
+          "text": "begged",
+          "startSec": 0.83,
+          "endSec": 1.25,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 1.25,
+      "endSec": 2.32,
+      "words": [
+        {
+          "text": "shoppers",
+          "startSec": 1.25,
+          "endSec": 1.95,
+          "highlight": "none"
+        },
+        {
+          "text": "not",
+          "startSec": 1.95,
+          "endSec": 2.16,
+          "highlight": "red"
+        },
+        {
+          "text": "to",
+          "startSec": 2.16,
+          "endSec": 2.32,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 2.32,
+      "endSec": 2.88,
+      "words": [
+        {
+          "text": "buy.",
+          "startSec": 2.32,
+          "endSec": 2.88,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 2.88,
+      "endSec": 3.59,
+      "words": [
+        {
+          "text": "They",
+          "startSec": 2.88,
+          "endSec": 3.14,
+          "highlight": "none"
+        },
+        {
+          "text": "paid",
+          "startSec": 3.14,
+          "endSec": 3.4,
+          "highlight": "none"
+        },
+        {
+          "text": "for",
+          "startSec": 3.4,
+          "endSec": 3.59,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 3.59,
+      "endSec": 4.11,
+      "words": [
+        {
+          "text": "a",
+          "startSec": 3.59,
+          "endSec": 3.65,
+          "highlight": "none"
+        },
+        {
+          "text": "massive",
+          "startSec": 3.65,
+          "endSec": 4.11,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 4.11,
+      "endSec": 4.89,
+      "words": [
+        {
+          "text": "newspaper",
+          "startSec": 4.11,
+          "endSec": 4.69,
+          "highlight": "none"
+        },
+        {
+          "text": "ad",
+          "startSec": 4.69,
+          "endSec": 4.89,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 4.89,
+      "endSec": 5.79,
+      "words": [
+        {
+          "text": "targeting",
+          "startSec": 4.89,
+          "endSec": 5.46,
+          "highlight": "none"
+        },
+        {
+          "text": "their",
+          "startSec": 5.46,
+          "endSec": 5.79,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 5.79,
+      "endSec": 6.68,
+      "words": [
+        {
+          "text": "best",
+          "startSec": 5.79,
+          "endSec": 6.05,
+          "highlight": "none"
+        },
+        {
+          "text": "seller.",
+          "startSec": 6.05,
+          "endSec": 6.68,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 6.68,
+      "endSec": 7.6,
+      "words": [
+        {
+          "text": "Everyone",
+          "startSec": 6.68,
+          "endSec": 7.17,
+          "highlight": "none"
+        },
+        {
+          "text": "thought",
+          "startSec": 7.17,
+          "endSec": 7.6,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 7.6,
+      "endSec": 8.34,
+      "words": [
+        {
+          "text": "their",
+          "startSec": 7.6,
+          "endSec": 7.91,
+          "highlight": "none"
+        },
+        {
+          "text": "holiday",
+          "startSec": 7.91,
+          "endSec": 8.34,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 8.34,
+      "endSec": 8.89,
+      "words": [
+        {
+          "text": "sales",
+          "startSec": 8.34,
+          "endSec": 8.72,
+          "highlight": "none"
+        },
+        {
+          "text": "were",
+          "startSec": 8.72,
+          "endSec": 8.89,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 8.89,
+      "endSec": 9.98,
+      "words": [
+        {
+          "text": "completely",
+          "startSec": 8.89,
+          "endSec": 9.49,
+          "highlight": "none"
+        },
+        {
+          "text": "dead.",
+          "startSec": 9.49,
+          "endSec": 9.98,
+          "highlight": "red"
+        }
+      ]
+    },
+    {
+      "startSec": 9.98,
+      "endSec": 10.97,
+      "words": [
+        {
+          "text": "Instead,",
+          "startSec": 9.98,
+          "endSec": 10.97,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 10.97,
+      "endSec": 12.51,
+      "words": [
+        {
+          "text": "Patagonia's",
+          "startSec": 10.97,
+          "endSec": 11.83,
+          "highlight": "none"
+        },
+        {
+          "text": "sales",
+          "startSec": 11.83,
+          "endSec": 12.51,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 12.51,
+      "endSec": 13.94,
+      "words": [
+        {
+          "text": "jumped",
+          "startSec": 12.51,
+          "endSec": 12.87,
+          "highlight": "none"
+        },
+        {
+          "text": "30%",
+          "startSec": 12.87,
+          "endSec": 13.65,
+          "highlight": "gold"
+        },
+        {
+          "text": "to",
+          "startSec": 13.65,
+          "endSec": 13.94,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 13.94,
+      "endSec": 15.98,
+      "words": [
+        {
+          "text": "$543",
+          "startSec": 13.94,
+          "endSec": 14.96,
+          "highlight": "gold"
+        },
+        {
+          "text": "million.",
+          "startSec": 14.96,
+          "endSec": 15.98,
+          "highlight": "gold"
+        }
+      ]
+    },
+    {
+      "startSec": 15.98,
+      "endSec": 17.06,
+      "words": [
+        {
+          "text": "Wait,",
+          "startSec": 15.98,
+          "endSec": 16.63,
+          "highlight": "gold"
+        },
+        {
+          "text": "it",
+          "startSec": 16.63,
+          "endSec": 16.7,
+          "highlight": "none"
+        },
+        {
+          "text": "gets",
+          "startSec": 16.7,
+          "endSec": 17.06,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 17.06,
+      "endSec": 17.98,
+      "words": [
+        {
+          "text": "weirder.",
+          "startSec": 17.06,
+          "endSec": 17.98,
+          "highlight": "red"
+        }
+      ]
+    },
+    {
+      "startSec": 17.98,
+      "endSec": 18.6,
+      "words": [
+        {
+          "text": "Look",
+          "startSec": 17.98,
+          "endSec": 18.21,
+          "highlight": "none"
+        },
+        {
+          "text": "at",
+          "startSec": 18.21,
+          "endSec": 18.32,
+          "highlight": "none"
+        },
+        {
+          "text": "what",
+          "startSec": 18.32,
+          "endSec": 18.6,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 18.6,
+      "endSec": 19.19,
+      "words": [
+        {
+          "text": "they",
+          "startSec": 18.6,
+          "endSec": 18.8,
+          "highlight": "none"
+        },
+        {
+          "text": "printed",
+          "startSec": 18.8,
+          "endSec": 19.19,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 19.19,
+      "endSec": 19.98,
+      "words": [
+        {
+          "text": "underneath.",
+          "startSec": 19.19,
+          "endSec": 19.98,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 19.98,
+      "endSec": 20.76,
+      "words": [
+        {
+          "text": "They",
+          "startSec": 19.98,
+          "endSec": 20.19,
+          "highlight": "none"
+        },
+        {
+          "text": "literally",
+          "startSec": 20.19,
+          "endSec": 20.76,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 20.76,
+      "endSec": 21.55,
+      "words": [
+        {
+          "text": "printed",
+          "startSec": 20.76,
+          "endSec": 21.05,
+          "highlight": "none"
+        },
+        {
+          "text": "how",
+          "startSec": 21.05,
+          "endSec": 21.22,
+          "highlight": "none"
+        },
+        {
+          "text": "their",
+          "startSec": 21.22,
+          "endSec": 21.55,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 21.55,
+      "endSec": 22.06,
+      "words": [
+        {
+          "text": "best",
+          "startSec": 21.55,
+          "endSec": 21.7,
+          "highlight": "none"
+        },
+        {
+          "text": "seller",
+          "startSec": 21.7,
+          "endSec": 22.06,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 22.06,
+      "endSec": 23.68,
+      "words": [
+        {
+          "text": "guzzled",
+          "startSec": 22.06,
+          "endSec": 22.71,
+          "highlight": "none"
+        },
+        {
+          "text": "36",
+          "startSec": 22.71,
+          "endSec": 23.08,
+          "highlight": "gold"
+        },
+        {
+          "text": "gallons",
+          "startSec": 23.08,
+          "endSec": 23.68,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 23.68,
+      "endSec": 24.59,
+      "words": [
+        {
+          "text": "of",
+          "startSec": 23.68,
+          "endSec": 23.88,
+          "highlight": "none"
+        },
+        {
+          "text": "water",
+          "startSec": 23.88,
+          "endSec": 24.44,
+          "highlight": "none"
+        },
+        {
+          "text": "and",
+          "startSec": 24.44,
+          "endSec": 24.59,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 24.59,
+      "endSec": 25.72,
+      "words": [
+        {
+          "text": "20",
+          "startSec": 24.59,
+          "endSec": 24.98,
+          "highlight": "red"
+        },
+        {
+          "text": "pounds",
+          "startSec": 24.98,
+          "endSec": 25.38,
+          "highlight": "none"
+        },
+        {
+          "text": "of",
+          "startSec": 25.38,
+          "endSec": 25.72,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 25.72,
+      "endSec": 27.51,
+      "words": [
+        {
+          "text": "CO2,",
+          "startSec": 25.72,
+          "endSec": 26.58,
+          "highlight": "red"
+        },
+        {
+          "text": "24",
+          "startSec": 26.62,
+          "endSec": 27.1,
+          "highlight": "none"
+        },
+        {
+          "text": "times",
+          "startSec": 27.1,
+          "endSec": 27.51,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 27.51,
+      "endSec": 28.51,
+      "words": [
+        {
+          "text": "its",
+          "startSec": 27.51,
+          "endSec": 27.65,
+          "highlight": "none"
+        },
+        {
+          "text": "own",
+          "startSec": 27.65,
+          "endSec": 27.94,
+          "highlight": "none"
+        },
+        {
+          "text": "weight,",
+          "startSec": 27.94,
+          "endSec": 28.51,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 28.51,
+      "endSec": 29.72,
+      "words": [
+        {
+          "text": "basically",
+          "startSec": 28.51,
+          "endSec": 29.18,
+          "highlight": "none"
+        },
+        {
+          "text": "begging",
+          "startSec": 29.18,
+          "endSec": 29.72,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 29.72,
+      "endSec": 30.72,
+      "words": [
+        {
+          "text": "eco",
+          "startSec": 29.72,
+          "endSec": 29.94,
+          "highlight": "none"
+        },
+        {
+          "text": "shoppers",
+          "startSec": 29.94,
+          "endSec": 30.57,
+          "highlight": "none"
+        },
+        {
+          "text": "to",
+          "startSec": 30.57,
+          "endSec": 30.72,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 30.72,
+      "endSec": 31.78,
+      "words": [
+        {
+          "text": "cancel",
+          "startSec": 30.72,
+          "endSec": 31.18,
+          "highlight": "none"
+        },
+        {
+          "text": "them.",
+          "startSec": 31.18,
+          "endSec": 31.78,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 31.78,
+      "endSec": 32.56,
+      "words": [
+        {
+          "text": "You'd",
+          "startSec": 31.78,
+          "endSec": 32.13,
+          "highlight": "none"
+        },
+        {
+          "text": "expect",
+          "startSec": 32.13,
+          "endSec": 32.56,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 32.56,
+      "endSec": 33.34,
+      "words": [
+        {
+          "text": "buyers",
+          "startSec": 32.56,
+          "endSec": 32.99,
+          "highlight": "none"
+        },
+        {
+          "text": "to",
+          "startSec": 32.99,
+          "endSec": 33.13,
+          "highlight": "none"
+        },
+        {
+          "text": "run",
+          "startSec": 33.13,
+          "endSec": 33.34,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 33.34,
+      "endSec": 34.58,
+      "words": [
+        {
+          "text": "away",
+          "startSec": 33.34,
+          "endSec": 33.61,
+          "highlight": "none"
+        },
+        {
+          "text": "in",
+          "startSec": 33.61,
+          "endSec": 33.83,
+          "highlight": "none"
+        },
+        {
+          "text": "disgust.",
+          "startSec": 33.83,
+          "endSec": 34.58,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 34.58,
+      "endSec": 35.81,
+      "words": [
+        {
+          "text": "Instead,",
+          "startSec": 34.58,
+          "endSec": 35.46,
+          "highlight": "none"
+        },
+        {
+          "text": "radical",
+          "startSec": 35.46,
+          "endSec": 35.81,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 35.81,
+      "endSec": 37.04,
+      "words": [
+        {
+          "text": "honesty",
+          "startSec": 35.81,
+          "endSec": 36.35,
+          "highlight": "none"
+        },
+        {
+          "text": "made",
+          "startSec": 36.35,
+          "endSec": 36.75,
+          "highlight": "none"
+        },
+        {
+          "text": "every",
+          "startSec": 36.75,
+          "endSec": 37.04,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 37.04,
+      "endSec": 38.18,
+      "words": [
+        {
+          "text": "other",
+          "startSec": 37.04,
+          "endSec": 37.42,
+          "highlight": "none"
+        },
+        {
+          "text": "brand's",
+          "startSec": 37.42,
+          "endSec": 37.94,
+          "highlight": "none"
+        },
+        {
+          "text": "ads",
+          "startSec": 37.94,
+          "endSec": 38.18,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 38.18,
+      "endSec": 39.08,
+      "words": [
+        {
+          "text": "look",
+          "startSec": 38.18,
+          "endSec": 38.49,
+          "highlight": "none"
+        },
+        {
+          "text": "fake.",
+          "startSec": 38.49,
+          "endSec": 39.08,
+          "highlight": "red"
+        }
+      ]
+    },
+    {
+      "startSec": 39.08,
+      "endSec": 40.27,
+      "words": [
+        {
+          "text": "Five",
+          "startSec": 39.08,
+          "endSec": 39.36,
+          "highlight": "none"
+        },
+        {
+          "text": "years",
+          "startSec": 39.36,
+          "endSec": 39.71,
+          "highlight": "none"
+        },
+        {
+          "text": "later,",
+          "startSec": 39.71,
+          "endSec": 40.27,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 40.27,
+      "endSec": 41.04,
+      "words": [
+        {
+          "text": "they",
+          "startSec": 40.27,
+          "endSec": 40.48,
+          "highlight": "none"
+        },
+        {
+          "text": "pulled",
+          "startSec": 40.48,
+          "endSec": 40.9,
+          "highlight": "none"
+        },
+        {
+          "text": "an",
+          "startSec": 40.9,
+          "endSec": 41.04,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 41.04,
+      "endSec": 42.16,
+      "words": [
+        {
+          "text": "even",
+          "startSec": 41.04,
+          "endSec": 41.32,
+          "highlight": "none"
+        },
+        {
+          "text": "crazier",
+          "startSec": 41.32,
+          "endSec": 41.81,
+          "highlight": "none"
+        },
+        {
+          "text": "Black",
+          "startSec": 41.81,
+          "endSec": 42.16,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 42.16,
+      "endSec": 43.18,
+      "words": [
+        {
+          "text": "Friday",
+          "startSec": 42.16,
+          "endSec": 42.58,
+          "highlight": "none"
+        },
+        {
+          "text": "stunt.",
+          "startSec": 42.58,
+          "endSec": 43.18,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 43.18,
+      "endSec": 44.26,
+      "words": [
+        {
+          "text": "They",
+          "startSec": 43.18,
+          "endSec": 43.49,
+          "highlight": "none"
+        },
+        {
+          "text": "promised",
+          "startSec": 43.49,
+          "endSec": 44.11,
+          "highlight": "none"
+        },
+        {
+          "text": "to",
+          "startSec": 44.11,
+          "endSec": 44.26,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 44.26,
+      "endSec": 45.65,
+      "words": [
+        {
+          "text": "give",
+          "startSec": 44.26,
+          "endSec": 44.57,
+          "highlight": "none"
+        },
+        {
+          "text": "away",
+          "startSec": 44.57,
+          "endSec": 44.88,
+          "highlight": "none"
+        },
+        {
+          "text": "100%",
+          "startSec": 44.88,
+          "endSec": 45.65,
+          "highlight": "gold"
+        }
+      ]
+    },
+    {
+      "startSec": 45.65,
+      "endSec": 46.48,
+      "words": [
+        {
+          "text": "of",
+          "startSec": 45.65,
+          "endSec": 45.79,
+          "highlight": "none"
+        },
+        {
+          "text": "sales.",
+          "startSec": 45.79,
+          "endSec": 46.48,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 46.48,
+      "endSec": 47.84,
+      "words": [
+        {
+          "text": "Executives",
+          "startSec": 46.48,
+          "endSec": 47.34,
+          "highlight": "none"
+        },
+        {
+          "text": "braced",
+          "startSec": 47.34,
+          "endSec": 47.84,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 47.84,
+      "endSec": 48.68,
+      "words": [
+        {
+          "text": "to",
+          "startSec": 47.84,
+          "endSec": 48.16,
+          "highlight": "none"
+        },
+        {
+          "text": "lose",
+          "startSec": 48.16,
+          "endSec": 48.35,
+          "highlight": "red"
+        },
+        {
+          "text": "$2",
+          "startSec": 48.35,
+          "endSec": 48.68,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 48.68,
+      "endSec": 49.7,
+      "words": [
+        {
+          "text": "million",
+          "startSec": 48.68,
+          "endSec": 49.28,
+          "highlight": "gold"
+        },
+        {
+          "text": "in",
+          "startSec": 49.28,
+          "endSec": 49.45,
+          "highlight": "none"
+        },
+        {
+          "text": "one",
+          "startSec": 49.45,
+          "endSec": 49.7,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 49.7,
+      "endSec": 50.28,
+      "words": [
+        {
+          "text": "day.",
+          "startSec": 49.7,
+          "endSec": 50.28,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 50.28,
+      "endSec": 51.35,
+      "words": [
+        {
+          "text": "Shoppers",
+          "startSec": 50.28,
+          "endSec": 50.98,
+          "highlight": "none"
+        },
+        {
+          "text": "flooded",
+          "startSec": 50.98,
+          "endSec": 51.35,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 51.35,
+      "endSec": 52.06,
+      "words": [
+        {
+          "text": "in",
+          "startSec": 51.35,
+          "endSec": 51.48,
+          "highlight": "none"
+        },
+        {
+          "text": "and",
+          "startSec": 51.48,
+          "endSec": 51.69,
+          "highlight": "none"
+        },
+        {
+          "text": "spent",
+          "startSec": 51.69,
+          "endSec": 52.06,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 52.06,
+      "endSec": 53.42,
+      "words": [
+        {
+          "text": "$10",
+          "startSec": 52.06,
+          "endSec": 52.48,
+          "highlight": "gold"
+        },
+        {
+          "text": "million,",
+          "startSec": 52.48,
+          "endSec": 53.13,
+          "highlight": "gold"
+        },
+        {
+          "text": "five",
+          "startSec": 53.13,
+          "endSec": 53.42,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 53.42,
+      "endSec": 54.87,
+      "words": [
+        {
+          "text": "times",
+          "startSec": 53.42,
+          "endSec": 53.82,
+          "highlight": "none"
+        },
+        {
+          "text": "their",
+          "startSec": 53.82,
+          "endSec": 54.14,
+          "highlight": "none"
+        },
+        {
+          "text": "guess.",
+          "startSec": 54.14,
+          "endSec": 54.78,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 54.87,
+      "endSec": 55.69,
+      "words": [
+        {
+          "text": "Everyone",
+          "startSec": 54.87,
+          "endSec": 55.34,
+          "highlight": "none"
+        },
+        {
+          "text": "still",
+          "startSec": 55.34,
+          "endSec": 55.69,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 55.69,
+      "endSec": 56.39,
+      "words": [
+        {
+          "text": "swore",
+          "startSec": 55.69,
+          "endSec": 56.05,
+          "highlight": "none"
+        },
+        {
+          "text": "it",
+          "startSec": 56.05,
+          "endSec": 56.18,
+          "highlight": "none"
+        },
+        {
+          "text": "was",
+          "startSec": 56.18,
+          "endSec": 56.39,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 56.39,
+      "endSec": 57.09,
+      "words": [
+        {
+          "text": "a",
+          "startSec": 56.39,
+          "endSec": 56.46,
+          "highlight": "none"
+        },
+        {
+          "text": "cynical",
+          "startSec": 56.46,
+          "endSec": 56.95,
+          "highlight": "none"
+        },
+        {
+          "text": "PR",
+          "startSec": 56.95,
+          "endSec": 57.09,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 57.09,
+      "endSec": 57.96,
+      "words": [
+        {
+          "text": "stunt",
+          "startSec": 57.09,
+          "endSec": 57.47,
+          "highlight": "none"
+        },
+        {
+          "text": "to",
+          "startSec": 57.47,
+          "endSec": 57.72,
+          "highlight": "none"
+        },
+        {
+          "text": "pump",
+          "startSec": 57.72,
+          "endSec": 57.96,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 57.96,
+      "endSec": 58.86,
+      "words": [
+        {
+          "text": "the",
+          "startSec": 57.96,
+          "endSec": 58.17,
+          "highlight": "none"
+        },
+        {
+          "text": "company's",
+          "startSec": 58.17,
+          "endSec": 58.86,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 58.86,
+      "endSec": 60,
+      "words": [
+        {
+          "text": "valuation",
+          "startSec": 58.86,
+          "endSec": 59.58,
+          "highlight": "none"
+        },
+        {
+          "text": "until",
+          "startSec": 59.58,
+          "endSec": 60,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 60.84,
+      "words": [
+        {
+          "text": "founder",
+          "startSec": 60,
+          "endSec": 60.42,
+          "highlight": "none"
+        },
+        {
+          "text": "Yvon",
+          "startSec": 60.42,
+          "endSec": 60.84,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 60.84,
+      "endSec": 61.94,
+      "words": [
+        {
+          "text": "Chouinard",
+          "startSec": 60.84,
+          "endSec": 61.47,
+          "highlight": "none"
+        },
+        {
+          "text": "proved",
+          "startSec": 61.47,
+          "endSec": 61.94,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 61.94,
+      "endSec": 62.8,
+      "words": [
+        {
+          "text": "them",
+          "startSec": 61.94,
+          "endSec": 62.17,
+          "highlight": "none"
+        },
+        {
+          "text": "dead",
+          "startSec": 62.17,
+          "endSec": 62.45,
+          "highlight": "red"
+        },
+        {
+          "text": "wrong",
+          "startSec": 62.45,
+          "endSec": 62.8,
+          "highlight": "red"
+        }
+      ]
+    },
+    {
+      "startSec": 62.8,
+      "endSec": 64.08,
+      "words": [
+        {
+          "text": "in",
+          "startSec": 62.8,
+          "endSec": 62.94,
+          "highlight": "none"
+        },
+        {
+          "text": "2022.",
+          "startSec": 62.94,
+          "endSec": 64.08,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 64.08,
+      "endSec": 64.92,
+      "words": [
+        {
+          "text": "He",
+          "startSec": 64.08,
+          "endSec": 64.22,
+          "highlight": "none"
+        },
+        {
+          "text": "didn't",
+          "startSec": 64.22,
+          "endSec": 64.64,
+          "highlight": "none"
+        },
+        {
+          "text": "cash",
+          "startSec": 64.64,
+          "endSec": 64.92,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 64.92,
+      "endSec": 65.38,
+      "words": [
+        {
+          "text": "out.",
+          "startSec": 64.92,
+          "endSec": 65.38,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 65.38,
+      "endSec": 66.23,
+      "words": [
+        {
+          "text": "He",
+          "startSec": 65.38,
+          "endSec": 65.63,
+          "highlight": "none"
+        },
+        {
+          "text": "gave",
+          "startSec": 65.63,
+          "endSec": 65.89,
+          "highlight": "none"
+        },
+        {
+          "text": "away",
+          "startSec": 65.89,
+          "endSec": 66.23,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 66.23,
+      "endSec": 67.19,
+      "words": [
+        {
+          "text": "the",
+          "startSec": 66.23,
+          "endSec": 66.48,
+          "highlight": "none"
+        },
+        {
+          "text": "company,",
+          "startSec": 66.48,
+          "endSec": 67.19,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 67.19,
+      "endSec": 67.97,
+      "words": [
+        {
+          "text": "sending",
+          "startSec": 67.19,
+          "endSec": 67.58,
+          "highlight": "none"
+        },
+        {
+          "text": "roughly",
+          "startSec": 67.58,
+          "endSec": 67.97,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 67.97,
+      "endSec": 68.92,
+      "words": [
+        {
+          "text": "100",
+          "startSec": 67.97,
+          "endSec": 68.48,
+          "highlight": "none"
+        },
+        {
+          "text": "million",
+          "startSec": 68.48,
+          "endSec": 68.87,
+          "highlight": "gold"
+        },
+        {
+          "text": "a",
+          "startSec": 68.87,
+          "endSec": 68.92,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 68.92,
+      "endSec": 69.84,
+      "words": [
+        {
+          "text": "year",
+          "startSec": 68.92,
+          "endSec": 69.17,
+          "highlight": "none"
+        },
+        {
+          "text": "straight",
+          "startSec": 69.17,
+          "endSec": 69.71,
+          "highlight": "none"
+        },
+        {
+          "text": "to",
+          "startSec": 69.71,
+          "endSec": 69.84,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 69.84,
+      "endSec": 71.08,
+      "words": [
+        {
+          "text": "saving",
+          "startSec": 69.84,
+          "endSec": 70.33,
+          "highlight": "none"
+        },
+        {
+          "text": "the",
+          "startSec": 70.33,
+          "endSec": 70.56,
+          "highlight": "none"
+        },
+        {
+          "text": "planet.",
+          "startSec": 70.56,
+          "endSec": 71.08,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 71.08,
+      "endSec": 72.22,
+      "words": [
+        {
+          "text": "Which",
+          "startSec": 71.08,
+          "endSec": 71.46,
+          "highlight": "none"
+        },
+        {
+          "text": "makes",
+          "startSec": 71.46,
+          "endSec": 71.84,
+          "highlight": "none"
+        },
+        {
+          "text": "every",
+          "startSec": 71.84,
+          "endSec": 72.22,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 72.22,
+      "endSec": 73.3,
+      "words": [
+        {
+          "text": "brand",
+          "startSec": 72.22,
+          "endSec": 72.6,
+          "highlight": "none"
+        },
+        {
+          "text": "screaming",
+          "startSec": 72.6,
+          "endSec": 73.3,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 73.3,
+      "endSec": 74.27,
+      "words": [
+        {
+          "text": "\"BUY",
+          "startSec": 73.3,
+          "endSec": 73.6,
+          "highlight": "red"
+        },
+        {
+          "text": "NOW\"",
+          "startSec": 73.6,
+          "endSec": 73.9,
+          "highlight": "red"
+        },
+        {
+          "text": "look",
+          "startSec": 73.9,
+          "endSec": 74.27,
+          "highlight": "none"
+        }
+      ]
+    },
+    {
+      "startSec": 74.27,
+      "endSec": 75.11,
+      "words": [
+        {
+          "text": "like",
+          "startSec": 74.27,
+          "endSec": 74.52,
+          "highlight": "none"
+        },
+        {
+          "text": "a",
+          "startSec": 74.52,
+          "endSec": 74.58,
+          "highlight": "none"
+        },
+        {
+          "text": "trap,",
+          "startSec": 74.58,
+          "endSec": 75.11,
+          "highlight": "red"
+        }
+      ]
+    }
+  ]
+}
