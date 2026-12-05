@@ -16,6 +16,9 @@ export const SceneBackdrops: React.FC<{
     const kenBurnsScale = interpolate(frame, [0, durationInFrames], [1.0, 1.07], {
       extrapolateRight: 'clamp',
     });
+    const lightSweepX = interpolate(frame, [0, durationInFrames], [-30, 110], {
+      extrapolateRight: 'clamp',
+    });
     const src = customImageSrc.startsWith('http') ? customImageSrc : staticFile(customImageSrc);
     return (
       <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#181313' }}>
@@ -26,6 +29,15 @@ export const SceneBackdrops: React.FC<{
             height: '100%',
             objectFit: 'cover',
             transform: `scale(${kenBurnsScale})`,
+          }}
+        />
+        {/* Subtle volumetric light sweep across scene */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            background: `linear-gradient(115deg, rgba(255,244,210,0) ${lightSweepX - 25}%, rgba(255,244,210,0.12) ${lightSweepX}%, rgba(255,244,210,0) ${lightSweepX + 25}%)`,
           }}
         />
       </div>
@@ -67,10 +79,32 @@ export const SceneBackdrops: React.FC<{
       {backdrop === 'sunsetHill' && (
         <g>
           <rect width={1080} height={1920} fill="url(#skyWarm)" />
-          {/* Sun glow & comic clouds */}
-          <circle cx={260} cy={380} r={240} fill="rgba(255,248,220,0.45)" />
-          <g fill="#F4E3C8" stroke="rgba(160,120,76,0.35)" strokeWidth={4}>
+          {/* Pulsing sun glow & drifting comic clouds */}
+          <circle
+            cx={260}
+            cy={380}
+            r={240 + Math.sin(frame * 0.06) * 18}
+            fill="rgba(255,248,220,0.48)"
+          />
+          {/* Volumetric diagonal sunbeams */}
+          <polygon
+            points="120,0 420,0 1080,1450 640,1650"
+            fill={`rgba(255,248,220,${0.12 + Math.sin(frame * 0.05) * 0.04})`}
+          />
+          <g
+            fill="#F4E3C8"
+            stroke="rgba(160,120,76,0.35)"
+            strokeWidth={4}
+            transform={`translate(${frame * 0.45}, 0)`}
+          >
             <path d="M -40 460 Q 60 360 190 420 Q 270 350 370 430 L 370 540 L -40 540 Z" />
+          </g>
+          <g
+            fill="#F4E3C8"
+            stroke="rgba(160,120,76,0.35)"
+            strokeWidth={4}
+            transform={`translate(${-frame * 0.35}, 0)`}
+          >
             <path d="M 740 310 Q 860 220 960 280 Q 1050 230 1140 310 L 1140 420 L 740 420 Z" />
           </g>
           {/* Grassy hilltop */}
@@ -85,24 +119,32 @@ export const SceneBackdrops: React.FC<{
             fill="#47602D"
             opacity={0.65}
           />
-          {/* Hand-inked grass tufts */}
-          {[140, 320, 520, 760, 920].map((gx, i) => (
-            <path
-              key={i}
-              d={`M ${gx} ${1240 + (i % 2) * 80} l -12 -32 l 14 24 l 8 -34 l 6 34 l 14 -20 l -10 28`}
-              fill="none"
-              stroke={INK}
-              strokeWidth={5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ))}
+          {/* Hand-inked swaying grass tufts */}
+          {[140, 320, 520, 760, 920].map((gx, i) => {
+            const sway = Math.sin(frame * 0.1 + i * 1.4) * 5;
+            const gy = 1240 + (i % 2) * 80;
+            return (
+              <path
+                key={i}
+                d={`M ${gx} ${gy} l ${-12 + sway} -32 l 14 24 l ${8 + sway * 0.5} -34 l 6 34 l ${14 + sway} -20 l -10 28`}
+                fill="none"
+                stroke={INK}
+                strokeWidth={5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            );
+          })}
         </g>
       )}
 
       {backdrop === 'studyDesk' && (
         <g>
           <rect width={1080} height={1920} fill="url(#wallCool)" />
+          {/* 1-point perspective wall molding */}
+          <line x1={0} y1={240} x2={540} y2={620} stroke="rgba(24,19,19,0.18)" strokeWidth={5} />
+          <line x1={1080} y1={240} x2={540} y2={620} stroke="rgba(24,19,19,0.18)" strokeWidth={5} />
+          <rect x={120} y={140} width={220} height={310} rx={8} fill="#D5C6A8" stroke={INK} strokeWidth={6} opacity={0.85} />
           {/* Subtle upper window light cast */}
           <polygon points="0,0 740,0 1080,820 0,600" fill="rgba(255,255,255,0.08)" />
           {/* Wooden office chair back */}
@@ -114,6 +156,10 @@ export const SceneBackdrops: React.FC<{
       {backdrop === 'royalHall' && (
         <g>
           <rect width={1080} height={1920} fill="url(#royalWall)" />
+          {/* 1-point perspective receding hall lines */}
+          <line x1={0} y1={0} x2={420} y2={760} stroke="rgba(255,215,180,0.16)" strokeWidth={6} />
+          <line x1={1080} y1={0} x2={660} y2={760} stroke="rgba(255,215,180,0.16)" strokeWidth={6} />
+          <rect x={420} y={240} width={240} height={520} fill="rgba(24,19,19,0.22)" stroke="rgba(255,215,180,0.22)" strokeWidth={6} />
           {/* Decorative wall paneling */}
           {[120, 360, 600, 840].map((x) => (
             <ellipse key={x} cx={x + 60} cy={460} rx={54} ry={160} fill="none" stroke="rgba(255,215,180,0.18)" strokeWidth={8} />
@@ -122,9 +168,9 @@ export const SceneBackdrops: React.FC<{
           <rect x={630} y={110} width={340} height={480} rx={24} fill="#8FB5D4" stroke={INK} strokeWidth={10} />
           <line x1={800} y1={110} x2={800} y2={590} stroke={INK} strokeWidth={9} />
           <line x1={630} y1={350} x2={970} y2={350} stroke={INK} strokeWidth={9} />
-          {/* Banquet table */}
-          <polygon points="-20,1040 1100,1040 1100,1920 -20,1920" fill="#9E312E" stroke={INK} strokeWidth={8} />
-          <polygon points="-20,1040 1100,1040 1100,1150 -20,1150" fill="#B53C38" stroke={INK} strokeWidth={6} />
+          {/* Receding 1-point perspective banquet table */}
+          <polygon points="330,980 750,980 1120,1920 -40,1920" fill="#9E312E" stroke={INK} strokeWidth={8} />
+          <polygon points="330,980 750,980 820,1120 260,1120" fill="#B53C38" stroke={INK} strokeWidth={6} />
           {/* Animated candle resting on banquet table */}
           <g transform="translate(175, 865)">
             <rect x={-26} y={0} width={52} height={170} rx={12} fill="#F4ECDA" stroke={INK} strokeWidth={6} />
@@ -201,6 +247,58 @@ export const SceneBackdrops: React.FC<{
           <circle cx={540} cy={820} r={460} fill="rgba(255,255,255,0.22)" />
         </g>
       )}
+    </svg>
+  );
+};
+
+export const SceneMidground: React.FC<{ backdrop: SceneBackdropId }> = ({ backdrop }) => {
+  const frame = useCurrentFrame();
+  if (backdrop !== 'sunsetHill') return null;
+
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 1080 1920"
+      preserveAspectRatio="xMidYMid slice"
+      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+    >
+      {/* Distant rolling ridge (midground parallax) */}
+      <path
+        d="M -80 1120 Q 280 990 620 1080 Q 880 1140 1160 1040 L 1160 1960 L -80 1960 Z"
+        fill="#768C4D"
+        stroke={INK}
+        strokeWidth={6}
+        opacity={0.9}
+      />
+      {/* Main grassy hilltop */}
+      <path
+        d="M -60 1230 Q 540 1020 1140 1230 L 1140 1960 L -60 1960 Z"
+        fill="#5F7C3F"
+        stroke={INK}
+        strokeWidth={8}
+      />
+      <path
+        d="M -60 1320 Q 540 1120 1140 1320 L 1140 1960 L -60 1960 Z"
+        fill="#47602D"
+        opacity={0.65}
+      />
+      {/* Hand-inked swaying grass tufts */}
+      {[140, 320, 520, 760, 920].map((gx, i) => {
+        const sway = Math.sin(frame * 0.1 + i * 1.4) * 5;
+        const gy = 1230 + (i % 2) * 80;
+        return (
+          <path
+            key={i}
+            d={`M ${gx} ${gy} l ${-12 + sway} -32 l 14 24 l ${8 + sway * 0.5} -34 l 6 34 l ${14 + sway} -20 l -10 28`}
+            fill="none"
+            stroke={INK}
+            strokeWidth={5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+      })}
     </svg>
   );
 };

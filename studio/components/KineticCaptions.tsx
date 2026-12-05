@@ -33,7 +33,7 @@ export const KineticCaptions: React.FC<{
         flexWrap: 'wrap',
         justifyContent: 'center',
         alignItems: 'center',
-        gap: '12px 24px',
+        gap: '8px 18px',
         padding: '0 64px',
         pointerEvents: 'none',
         zIndex: 50,
@@ -62,16 +62,16 @@ export const KineticCaptions: React.FC<{
             style={{
               fontFamily: FONT_DISPLAY,
               fontWeight: 900,
-              fontSize: 66,
+              fontSize: 54,
               lineHeight: 1.08,
               textTransform: 'uppercase',
               color,
               transform: `scale(${wordScale})`,
               display: 'inline-block',
-              WebkitTextStroke: '14px #121010',
+              WebkitTextStroke: '11px #121010',
               paintOrder: 'stroke fill',
-              textShadow: '0 8px 14px rgba(0, 0, 0, 0.72)',
-              letterSpacing: 0.5,
+              textShadow: '0 6px 12px rgba(0, 0, 0, 0.72)',
+              letterSpacing: 0.4,
             }}
           >
             {word.text}

@@ -208,3 +208,79 @@ export const FloatingTagLayer: React.FC<{
     </>
   );
 };
+
+export const AmbientParticles: React.FC<{
+  mode?: 'none' | 'dust' | 'embers' | 'snow' | 'sparkle';
+  plane?: 'far' | 'near';
+}> = ({ mode = 'dust', plane = 'near' }) => {
+  const frame = useCurrentFrame();
+  if (mode === 'none') return null;
+
+  const count = plane === 'far' ? 14 : 10;
+  const isNear = plane === 'near';
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+        overflow: 'hidden',
+        filter: isNear ? 'blur(1.2px)' : 'blur(2.4px)',
+      }}
+    >
+      {Array.from({ length: count }).map((_, i) => {
+        const seed = (i + 1) * (isNear ? 37 : 53);
+        const startX = ((seed * 97) % 1080);
+        const startY = ((seed * 173) % 1920);
+        const speedY =
+          mode === 'embers'
+            ? -(1.6 + (i % 4) * 0.55)
+            : mode === 'snow'
+              ? 2.2 + (i % 4) * 0.6
+              : -(0.45 + (i % 3) * 0.25);
+        const driftX = Math.sin(frame * 0.03 + seed) * (isNear ? 28 : 16);
+        const x = ((startX + driftX + frame * (isNear ? 0.35 : 0.15)) % 1140) - 30;
+        const y = ((startY + frame * speedY + 19200) % 1980) - 30;
+        const baseSize = isNear ? 6 + (i % 4) * 3.5 : 3 + (i % 3) * 2;
+        const pulse =
+          mode === 'sparkle'
+            ? 0.25 + 0.65 * Math.abs(Math.sin(frame * 0.14 + i))
+            : isNear
+              ? 0.32 + 0.2 * Math.sin(frame * 0.06 + i)
+              : 0.22;
+
+        const color =
+          mode === 'embers'
+            ? i % 2 === 0
+              ? '#FF9248'
+              : '#FFD269'
+            : mode === 'snow'
+              ? '#F4F9FF'
+              : mode === 'sparkle'
+                ? '#FFF3B0'
+                : '#FFF6DE';
+
+        return (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: x,
+              top: y,
+              width: baseSize,
+              height: baseSize,
+              borderRadius: '50%',
+              backgroundColor: color,
+              opacity: pulse,
+              boxShadow:
+                mode === 'embers' || mode === 'sparkle'
+                  ? `0 0 ${baseSize * 2.5}px ${color}`
+                  : undefined,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};

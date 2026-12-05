@@ -2,8 +2,10 @@ import React from 'react';
 import {
   AbsoluteFill,
   Audio,
+  Img,
   Sequence,
   interpolate,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -11,6 +13,7 @@ import {
 import { FONT_DISPLAY } from '../lib/style';
 import { ComicChibi } from './ComicChibi';
 import {
+  AmbientParticles,
   ComicSpeedLines,
   ComicVignetteAndGrain,
   FloatingTagLayer,
@@ -18,30 +21,85 @@ import {
 import { CustomGags } from './CustomGags';
 import { PatagoniaGags } from './PatagoniaGags';
 import { KineticCaptions } from './KineticCaptions';
-import { SceneBackdrops, SceneForeground } from './SceneBackdrops';
+import { SceneBackdrops, SceneForeground, SceneMidground } from './SceneBackdrops';
 import { StylizedMap } from './StylizedMap';
 import type { BeatSpec, EpisodeSpec } from '../lib/types';
+
+const LayerImage: React.FC<{ src?: string }> = ({ src }) => {
+  if (!src) return null;
+  const resolved = src.startsWith('http') ? src : staticFile(src);
+  return (
+    <Img
+      src={resolved}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        pointerEvents: 'none',
+      }}
+    />
+  );
+};
 
 const BeatView: React.FC<{ beat: BeatSpec; durationInFrames: number }> = ({
   beat,
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const cam = beat.camera ?? {};
+  const dur = Math.max(1, durationInFrames);
 
-  const zoom = interpolate(
-    frame,
-    [0, Math.max(1, durationInFrames)],
-    [cam.zoomStart ?? 1.0, cam.zoomEnd ?? 1.04],
-    { extrapolateRight: 'clamp' },
-  );
-
-  const panX = interpolate(frame, [0, Math.max(1, durationInFrames)], [0, cam.panX ?? 0], {
+  // Base camera interpolation
+  const baseZoom = interpolate(frame, [0, dur], [cam.zoomStart ?? 1.0, cam.zoomEnd ?? 1.05], {
     extrapolateRight: 'clamp',
   });
-  const panY = interpolate(frame, [0, Math.max(1, durationInFrames)], [0, cam.panY ?? 0], {
+  const basePanX = interpolate(frame, [0, dur], [0, cam.panX ?? 0], {
     extrapolateRight: 'clamp',
   });
+  const basePanY = interpolate(frame, [0, dur], [0, cam.panY ?? 0], {
+    extrapolateRight: 'clamp',
+  });
+
+  // Organic handheld camera breathing so world never feels frozen
+  const breathX = Math.sin(frame * 0.045) * 6;
+  const breathY = Math.cos(frame * 0.035) * 5;
+  const breathZoom = Math.sin(frame * 0.03) * 0.006;
+
+  // Snappy 5-frame beat entrance transition (whip-pan / zoom-punch / drop-in / spin-blur)
+  const transMode = cam.transitionIn ?? 'none';
+  let transX = 0;
+  let transY = 0;
+  let transScale = 1;
+  let transRot = 0;
+  let transBlur = 0;
+  if (transMode !== 'none' && frame < 12) {
+    const enterSpring = spring({
+      frame,
+      fps,
+      config: { damping: 14, stiffness: 280, mass: 0.6 },
+    });
+    const inv = 1 - enterSpring;
+    if (transMode === 'whipLeft') {
+      transX = inv * 520;
+      transBlur = Math.max(0, inv * 7);
+    } else if (transMode === 'whipRight') {
+      transX = -inv * 520;
+      transBlur = Math.max(0, inv * 7);
+    } else if (transMode === 'dropIn') {
+      transY = -inv * 360;
+      transBlur = Math.max(0, inv * 5);
+    } else if (transMode === 'zoomPunch') {
+      transScale = 1 + inv * 0.22;
+      transBlur = Math.max(0, inv * 4);
+    } else if (transMode === 'spinBlur') {
+      transRot = inv * 28;
+      transScale = 1 + inv * 0.35;
+      transBlur = Math.max(0, inv * 9);
+    }
+  }
 
   // Snappy entrance shake for impact cuts / Head Fakes
   const shakeAmp = cam.shakeOnEnter ?? 0;
@@ -52,40 +110,131 @@ const BeatView: React.FC<{ beat: BeatSpec; durationInFrames: number }> = ({
   const flashAlpha =
     cam.flashOnEnter && frame < 7 ? interpolate(frame, [0, 6], [0.85, 0]) : 0;
 
+  // Combined hero camera deltas
+  const camX = basePanX + breathX + shakeX + transX;
+  const camY = basePanY + breathY + shakeY + transY;
+  const camZoom = (baseZoom + breathZoom) * transScale;
+
+  // Subtle 3D perspective tilt for spatial depth
+  const tiltAmt = cam.tilt3d ?? 1.2;
+  const rotY = Math.sin(frame * 0.032) * tiltAmt + (camX * 0.008);
+  const rotX = Math.cos(frame * 0.028) * (tiltAmt * 0.6) - (camY * 0.006);
+
+  const atmosphere = cam.atmosphere ?? 'dust';
+  const bgBlur = cam.depthBlur ?? (beat.backdrop === 'customImage' ? 1.2 : 0.8);
+
+  const planeStyle = (depthFactor: number, extraBlur = 0): React.CSSProperties => {
+    const px = camX * depthFactor;
+    const py = camY * depthFactor;
+    const pz = 1 + (camZoom - 1) * depthFactor;
+    const blurTotal = extraBlur + transBlur * (0.6 + depthFactor * 0.4);
+    return {
+      position: 'absolute',
+      inset: -40,
+      transform: `perspective(1400px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotate(${transRot.toFixed(2)}deg) translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(${(pz * 1.04).toFixed(4)})`,
+      transformOrigin: 'center center',
+      filter: blurTotal > 0.15 ? `blur(${blurTotal.toFixed(2)}px)` : undefined,
+      pointerEvents: 'none',
+    };
+  };
+
+  const farChars = beat.characters?.filter((c) => c.plane === 'far') ?? [];
+  const heroChars = beat.characters?.filter((c) => !c.plane || c.plane === 'hero') ?? [];
+  const fgChars = beat.characters?.filter((c) => c.plane === 'fg') ?? [];
+
+  const charClip =
+    beat.characterClipBottomY !== undefined
+      ? `inset(0 0 ${(1 - beat.characterClipBottomY) * 100}% 0)`
+      : undefined;
+
+  const moodAlpha =
+    cam.moodShift && frame / fps >= cam.moodShift.atSec
+      ? interpolate(frame / fps - cam.moodShift.atSec, [0, 0.15], [0, cam.moodShift.opacity ?? 0.36], {
+          extrapolateRight: 'clamp',
+        })
+      : 0;
+
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#181313' }}>
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          transform: `translate(${panX + shakeX}px, ${panY + shakeY}px) scale(${zoom})`,
-          transformOrigin: 'center center',
-        }}
-      >
-        <SceneBackdrops backdrop={beat.backdrop} customImageSrc={beat.customImageSrc} />
+      {/* Plane 0: Far Background (0.35x parallax + subtle depth-of-field blur) */}
+      <div style={planeStyle(0.35, bgBlur)}>
+        {beat.layers?.bg ? (
+          <LayerImage src={beat.layers.bg} />
+        ) : (
+          <SceneBackdrops backdrop={beat.backdrop} customImageSrc={beat.customImageSrc} />
+        )}
+        <AmbientParticles mode={atmosphere} plane="far" />
+      </div>
+
+      {/* Plane 1: Midground (0.7x parallax: maps, mid art, procedural midground, far characters, speed lines) */}
+      <div style={planeStyle(0.7)}>
+        {beat.layers?.mid ? (
+          <LayerImage src={beat.layers.mid} />
+        ) : (
+          <div style={{ position: 'absolute', inset: 40, pointerEvents: 'none' }}>
+            <SceneMidground backdrop={beat.backdrop} />
+          </div>
+        )}
         {beat.map && <StylizedMap config={beat.map} beatDurationFrames={durationInFrames} />}
+        {farChars.length > 0 && (
+          <div style={{ position: 'absolute', inset: 40, clipPath: charClip, pointerEvents: 'none' }}>
+            {farChars.map((char, idx) => (
+              <ComicChibi key={char.id ?? `far-char-${idx}`} config={char} beatFrame={frame} />
+            ))}
+          </div>
+        )}
         {cam.speedLines && <ComicSpeedLines />}
+      </div>
+
+      {/* Plane 2: Hero Plane (1.0x parallax, razor sharp: hero characters & gags) */}
+      <div style={planeStyle(1.0)}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 40,
+            clipPath: charClip,
+            pointerEvents: 'none',
+          }}
+        >
+          {heroChars.map((char, idx) => (
+            <ComicChibi key={char.id ?? `char-${idx}`} config={char} beatFrame={frame} />
+          ))}
+        </div>
+        <div style={{ position: 'absolute', inset: 40, pointerEvents: 'none' }}>
+          <CustomGags gag={beat.gag} />
+          <PatagoniaGags gag={beat.gag} />
+        </div>
+      </div>
+
+      {/* Plane 3: Foreground (1.35x parallax: desk/table foreground, fg art, fg characters, near bokeh dust) */}
+      <div style={planeStyle(1.35)}>
+        <div style={{ position: 'absolute', inset: 40, pointerEvents: 'none' }}>
+          <SceneForeground backdrop={beat.backdrop} />
+          {beat.layers?.fg && <LayerImage src={beat.layers.fg} />}
+          {fgChars.length > 0 && (
+            <div style={{ position: 'absolute', inset: 0, filter: 'blur(1.1px)', pointerEvents: 'none' }}>
+              {fgChars.map((char, idx) => (
+                <ComicChibi key={char.id ?? `fg-char-${idx}`} config={char} beatFrame={frame} />
+              ))}
+            </div>
+          )}
+        </div>
+        <AmbientParticles mode={atmosphere} plane="near" />
+      </div>
+
+      <FloatingTagLayer tags={beat.tags} />
+      {moodAlpha > 0.01 && cam.moodShift && (
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            clipPath:
-              beat.characterClipBottomY !== undefined
-                ? `inset(0 0 ${(1 - beat.characterClipBottomY) * 100}% 0)`
-                : undefined,
+            backgroundColor: cam.moodShift.color,
+            opacity: moodAlpha,
+            mixBlendMode: 'multiply',
             pointerEvents: 'none',
           }}
-        >
-          {beat.characters?.map((char, idx) => (
-            <ComicChibi key={char.id ?? `char-${idx}`} config={char} beatFrame={frame} />
-          ))}
-        </div>
-        <SceneForeground backdrop={beat.backdrop} />
-        <CustomGags gag={beat.gag} />
-        <PatagoniaGags gag={beat.gag} />
-      </div>
-
-      <FloatingTagLayer tags={beat.tags} />
+        />
+      )}
       <ComicVignetteAndGrain spotlight={cam.spotlight} />
 
       {flashAlpha > 0.01 && (

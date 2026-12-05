@@ -15,9 +15,11 @@ export const sample15sEpisode: EpisodeSpec = {
       loopStep: 'Hook (0.00-2.73s)',
       startSec: 0.0,
       endSec: 2.733,
-      backdrop: 'customImage',
-      customImageSrc: 'episodes/sample-15s/bg_hill.jpg',
-      camera: { zoomStart: 1.0, zoomEnd: 1.06, shakeOnEnter: 10 },
+      backdrop: 'sunsetHill',
+      layers: {
+        bg: 'studio/layers/hill/bg.jpg',
+      },
+      camera: { zoomStart: 1.0, zoomEnd: 1.08, panX: -18, shakeOnEnter: 10, transitionIn: 'zoomPunch', atmosphere: 'embers', depthBlur: 1.4 },
       characters: [
         {
           id: 'hero_flag',
@@ -25,6 +27,7 @@ export const sample15sEpisode: EpisodeSpec = {
           y: 0.45,
           scale: 1.25,
           pose: 'heroFlag',
+          facing: 'right3q',
           expression: 'smug',
           hat: 'stahlhelm',
           coatColor: '#5D6368',
@@ -34,10 +37,12 @@ export const sample15sEpisode: EpisodeSpec = {
         },
         {
           id: 'fallen_soviet',
-          x: 0.24,
-          y: 0.78,
-          scale: 0.9,
-          pose: 'panic',
+          x: 0.28,
+          y: 0.84,
+          scale: 1.05,
+          plane: 'fg',
+          pose: 'fallen',
+          facing: 'right3q',
           expression: 'crying',
           hat: 'bandana',
           coatColor: '#788459',
@@ -54,7 +59,7 @@ export const sample15sEpisode: EpisodeSpec = {
       endSec: 6.333,
       backdrop: 'cleanStudio',
       gag: 'switchDial',
-      camera: { zoomStart: 1.0, zoomEnd: 1.05 },
+      camera: { zoomStart: 1.0, zoomEnd: 1.05, transitionIn: 'spinBlur', atmosphere: 'sparkle' },
       sfx: [
         { atSec: 0.0, sfx: 'whoosh', volume: 0.25 },
         { atSec: 2.15, sfx: 'click', volume: 0.42 },
@@ -68,7 +73,7 @@ export const sample15sEpisode: EpisodeSpec = {
       backdrop: 'customImage',
       customImageSrc: 'episodes/sample-15s/bg_office.jpg',
       characterClipBottomY: 0.652,
-      camera: { zoomStart: 1.0, zoomEnd: 1.04, shakeOnEnter: 8 },
+      camera: { zoomStart: 1.0, zoomEnd: 1.04, shakeOnEnter: 8, transitionIn: 'whipRight', atmosphere: 'dust' },
       characters: [
         {
           id: 'strategist',
@@ -98,7 +103,7 @@ export const sample15sEpisode: EpisodeSpec = {
       customImageSrc: 'episodes/sample-15s/bg_office.jpg',
       characterClipBottomY: 0.652,
       gag: 'snowballHit',
-      camera: { zoomStart: 1.02, zoomEnd: 1.0, shakeOnEnter: 6 },
+      camera: { zoomStart: 1.02, zoomEnd: 1.0, shakeOnEnter: 6, transitionIn: 'dropIn', atmosphere: 'snow', moodShift: { atSec: 0.88, color: '#2B5B84', opacity: 0.34 } },
       characters: [
         {
           id: 'strategist_hit',

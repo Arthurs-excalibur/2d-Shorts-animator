@@ -348,23 +348,34 @@ function renderHat(hat: HatId) {
   }
 }
 
-function renderProp(prop: NonNullable<CharacterConfig['prop']>, propColor = '#BA2D2C') {
+function renderProp(prop: NonNullable<CharacterConfig['prop']>, propColor = '#BA2D2C', frame = 0) {
   switch (prop) {
-    case 'flag':
+    case 'flag': {
+      const wave1 = Math.sin(frame * 0.22) * 14;
+      const wave2 = Math.cos(frame * 0.22) * 12;
       return (
         <g transform="translate(70, -104)">
           <line x1={0} y1={215} x2={0} y2={-80} stroke="#6E5B4C" strokeWidth={11} strokeLinecap="round" />
           <line x1={0} y1={215} x2={0} y2={-80} stroke={INK} strokeWidth={11} strokeLinecap="round" opacity={0.3} />
           <path
-            d="M 2 -74 Q 72 -96 142 -66 Q 178 -52 212 -74 L 204 34 Q 168 54 130 34 Q 68 8 2 34 Z"
+            d={`M 2 -74 Q 72 ${-96 + wave1} 142 ${-66 + wave2} Q 178 ${-52 - wave1 * 0.6} 212 ${-74 + wave2} L 204 ${34 + wave2} Q 168 ${54 - wave1 * 0.6} 130 ${34 + wave2} Q 68 ${8 + wave1} 2 34 Z`}
             fill={propColor}
             stroke={INK}
             strokeWidth={6.5}
             strokeLinejoin="round"
           />
-          <circle cx={104} cy={-20} r={28} fill="#F4EFE6" stroke={INK} strokeWidth={5} />
+          {/* Subtle cloth fold shadow */}
+          <path
+            d={`M 110 ${-68 + wave2 * 0.5} Q 124 ${-20} 112 ${32 + wave2 * 0.5}`}
+            stroke="rgba(18,14,14,0.22)"
+            strokeWidth={14}
+            strokeLinecap="round"
+            fill="none"
+          />
+          <circle cx={104} cy={-20 + wave1 * 0.25} r={28} fill="#F4EFE6" stroke={INK} strokeWidth={5} />
         </g>
       );
+    }
     case 'scroll':
       return (
         <g transform="translate(86, 20) rotate(-14)">
@@ -497,10 +508,38 @@ export const ComicChibi: React.FC<{
     bodyLean = 12;
     leftArmRot = Math.sin(frame * 0.6) * 55;
     rightArmRot = -Math.sin(frame * 0.6) * 55;
+  } else if (pose === 'peek') {
+    bodyLean = 18;
+    leftArmRot = 8;
+    rightArmRot = -45;
+  } else if (pose === 'pointCamera') {
+    bodyLean = -4;
+    rightArmRot = -112 + Math.sin(frame * 0.25) * 4;
+    leftArmRot = 24;
+  } else if (pose === 'sip') {
+    bodyLean = -3;
+    rightArmRot = -126 + Math.sin(frame * 0.16) * 5;
+    leftArmRot = 14;
+  } else if (pose === 'fallen') {
+    bodyLean = 68;
+    leftArmRot = 95;
+    rightArmRot = -48;
   }
+
+  const facing = config.facing ?? 'front';
+  const faceShiftX = facing === 'left3q' ? -18 : facing === 'right3q' ? 18 : 0;
+  const faceScaleX = facing === 'front' ? 1 : 0.9;
+  const hairShiftX = facing === 'left3q' ? -6 : facing === 'right3q' ? 6 : 0;
 
   const finalScale = (config.scale ?? 1) * scaleMult;
   const flip = config.flipX ? -1 : 1;
+  // Elastic squash & stretch on entrance
+  const enterSquash =
+    frame < 14
+      ? 1 + Math.sin(interpolate(enterProgress, [0, 1], [0, Math.PI])) * 0.08
+      : 1;
+  const scaleX = finalScale * flip * (2 - enterSquash);
+  const scaleY = finalScale * enterSquash;
 
   let knockX = 0;
   let knockY = 0;
@@ -521,7 +560,7 @@ export const ComicChibi: React.FC<{
         position: 'absolute',
         left: `${config.x * 100}%`,
         top: `${config.y * 100}%`,
-        transform: `translate(-50%, -50%) translate(${offsetX + knockX}px, ${offsetY + knockY}px) rotate(${knockRot}deg) scale(${finalScale * flip}, ${finalScale})`,
+        transform: `translate(-50%, -50%) translate(${offsetX + knockX}px, ${offsetY + knockY}px) rotate(${knockRot}deg) scale(${scaleX}, ${scaleY})`,
         pointerEvents: 'none',
       }}
     >
@@ -536,7 +575,8 @@ export const ComicChibi: React.FC<{
         </defs>
 
         {/* Ground contact shadow */}
-        <ellipse cx={0} cy={210} rx={76} ry={16} fill="rgba(18, 14, 14, 0.26)" />
+        <ellipse cx={6} cy={210} rx={84} ry={18} fill="rgba(18, 14, 14, 0.32)" />
+        <ellipse cx={2} cy={208} rx={54} ry={10} fill="rgba(18, 14, 14, 0.22)" />
 
         <g transform={`translate(0, ${breathY}) rotate(${bodyLean})`}>
           {/* Legs & Boots */}
@@ -592,6 +632,14 @@ export const ComicChibi: React.FC<{
                 d="M 18 10 C 46 66 56 120 44 170 L 90 170 L 90 10 Z"
                 fill={coatShadow}
               />
+              {/* Upper-left rim light on coat */}
+              <path
+                d="M -48 24 C -58 66 -68 112 -64 148"
+                stroke="rgba(255,255,255,0.28)"
+                strokeWidth={9}
+                strokeLinecap="round"
+                fill="none"
+              />
               {/* Shirt V & Tie */}
               <path d="M -22 14 L 0 64 L 22 14 Z" fill={shirt} stroke={INK} strokeWidth={4.5} />
               <path d="M -6 22 L 6 22 L 8 64 L 0 74 L -8 64 Z" fill={tie} stroke={INK} strokeWidth={3.5} />
@@ -621,7 +669,7 @@ export const ComicChibi: React.FC<{
             </g>
           </g>
 
-          {config.prop && config.prop !== 'none' && renderProp(config.prop, config.propColor)}
+          {config.prop && config.prop !== 'none' && renderProp(config.prop, config.propColor, frame)}
 
           {/* Head */}
           <g transform={`translate(0, -14) rotate(${headTilt})`}>
@@ -648,7 +696,7 @@ export const ComicChibi: React.FC<{
             <ellipse cx={0} cy={-56} rx={92} ry={84} fill="none" stroke={INK} strokeWidth={7} />
 
             {/* Facial features */}
-            <g transform="translate(0, -48)">
+            <g transform={`translate(${faceShiftX}, -48) scale(${faceScaleX}, 1)`}>
               {config.blush && (
                 <g fill="#F09B9B" opacity={0.55}>
                   <ellipse cx={-56} cy={10} rx={14} ry={7} />
@@ -661,7 +709,7 @@ export const ComicChibi: React.FC<{
             </g>
 
             {/* Hair & Hat */}
-            <g transform="translate(0, -56)">
+            <g transform={`translate(${hairShiftX}, -56)`}>
               {config.hairStyle && config.hairStyle !== 'none' && renderHair(config.hairStyle, config.hairColor ?? '#6E4C36')}
               {config.hat && config.hat !== 'none' && renderHat(config.hat)}
             </g>
